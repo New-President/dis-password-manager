@@ -1,7 +1,9 @@
-# Only the static site in public/ is deployed. The old Flask app lives in
-# legacy/ for reference and must not be picked up by Vercel's Python/Flask
-# auto-detection.
+# The active Flask app is main.py + templates/ with CDN assets in public/.
+# Archived file-backed data and local development artifacts are not deployed.
 legacy
+.venv
+venv
+node_modules
 tests
 scripts
 e2e

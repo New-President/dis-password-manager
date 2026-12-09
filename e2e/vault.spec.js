@@ -26,7 +26,7 @@ async function addEntry(page, service, secret = "Service!Pass123") {
 
 test.beforeEach(async ({ context }) => {
   // The optional HIBP lookup is isolated from network availability; every
-  // other request must stay on this static site's origin.
+  // other request must stay on this Flask site's origin.
   await context.route("https://api.pwnedpasswords.com/**", (route) => route.fulfill({ status: 200, body: "" }));
 });
 

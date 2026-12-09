@@ -1,6 +1,6 @@
 # DIS Password Manager
 
-A simple password manager that runs **entirely in the browser**. It is a set of static files (HTML, CSS and JavaScript), so you can host it on [Vercel](https://vercel.com) or any other static host. It needs **no database, no server code and no file writes**.
+A **Flask password manager** that runs on [Vercel](https://vercel.com) without a database or server-side data writes. Flask renders the pages from Jinja templates; JavaScript handles accounts, encryption, vault changes and backups in the visitor's browser.
 
 Each visitor's account and saved passwords are kept in **their own browser** (`localStorage`). Saved passwords are encrypted. Account names, service names and service usernames remain readable in local storage. Credentials are never uploaded to the host.
 
@@ -17,17 +17,20 @@ Features:
 
 | Path | Purpose |
 | --- | --- |
-| `public/` | The website that gets deployed (Vercel's output directory). |
-| `public/*.html` | Pages: `index` (home), `login`, `register`, `dashboard`, `upload`, `profile`, `logout`, `404`. |
+| `main.py` | Active Flask app and Vercel WSGI entrypoint (`app`). |
+| `requirements.txt` | Python runtime dependencies. |
+| `.python-version` | Python 3.12 for Vercel deployments. |
+| `templates/*.html` | Jinja pages rendered by Flask: home, login, register, dashboard, upload, profile, logout, 404. |
+| `public/` | JavaScript, CSS and favicon; served by Vercel's CDN and by Flask locally. |
 | `public/js/vault.js` | Core logic: storage, encryption, accounts, vault operations, import/export, HIBP check. |
 | `public/js/ui.js` | Shared page helpers: auth guards, flash messages, navigation bar, downloads. |
 | `public/js/pages/*.js` | Script for each page. |
 | `public/css/common.css` | Shared styles (base layout and navigation bar). |
-| `vercel.json` | Vercel config: static output, clean URLs, security headers (CSP). |
-| `scripts/dev-server.mjs` | Local dev server with no dependencies; it mirrors the Vercel config. |
-| `tests/` | Storage, crypto, recovery and static-hosting checks (Node's built-in test runner). |
+| `vercel.json` | Flask framework configuration, clean URLs and security headers (CSP). |
+| `scripts/dev-server.mjs` | Optional Node launcher for the Flask app; automatically uses `.venv`. |
+| `tests/` | Python Flask hosting checks plus Node tests for storage, crypto and recovery. |
 | `e2e/` | Playwright desktop/mobile tests for the complete user flows and multiple tabs. |
-| `legacy/` | The original Flask app, kept for reference only. It is not deployed. |
+| `legacy/` | The old file-backed implementation and its data, kept for reference and excluded from deployment. |
 
 ## How data is stored and protected
 
@@ -37,6 +40,7 @@ Features:
 - Changing the master password only re-wraps the data key, so earlier encrypted backups can still be imported.
 - Password changes and account deletion invalidate sessions open in other tabs. Web Locks coordinate writes between tabs; a storage snapshot check also rejects stale writes.
 - The site is served with a strict Content-Security-Policy (`script-src 'self'`, no inline scripts) to reduce XSS risk.
+- Flask serves GET/HEAD requests for pages and assets. It creates no server sessions, accepts no credential uploads, and never imports the old file-backed managers. Account login and upload forms are handled in the browser.
 
 > Because data lives only in the browser, clearing site data or switching browser, device or domain gives you an empty local account list. Private browsing may discard data when the session ends. Use **Download** regularly, then **Upload** to restore the encrypted backup. There is no automatic sync or password recovery.
 
@@ -69,7 +73,7 @@ The JSON format is the same as the original app's `<user>_passwords.json`:
 
 1. Push this repository to GitHub, GitLab or Bitbucket.
 2. In Vercel, click **Add New → Project** and import the repository.
-3. Keep the repository root as the **Root Directory**. `vercel.json` selects framework *Other*, output directory `public`, and empty install/build commands. Only static assets are served; the archived Python app is excluded.
+3. Keep the repository root as the **Root Directory**. `vercel.json` selects framework **Flask**. Vercel loads `app` from `main.py`, installs `requirements.txt`, and serves `public/` assets through its CDN. Keep the install, build and output settings at their framework defaults; remove any old `public` output-directory or empty install-command overrides from an existing project.
 4. Click **Deploy**.
 
 Or use the CLI:
@@ -80,23 +84,32 @@ vercel        # preview deployment
 vercel --prod # production deployment
 ```
 
-No environment variables or databases are needed. Configuration options follow [Vercel's static configuration documentation](https://vercel.com/docs/project-configuration/vercel-json). Keep a stable production domain: each preview URL or custom domain has separate browser storage.
+No environment variables or databases are needed. The setup follows [Vercel's Flask deployment guide](https://vercel.com/docs/frameworks/backend/flask), with a supported Python version selected in `.python-version`. Keep a stable production domain: each preview URL or custom domain has separate browser storage.
 
 ## Running locally
 
-Web Crypto needs HTTPS or `localhost`. Use the included dev server (Node 22 or newer, no `npm install` needed):
+Web Crypto needs HTTPS or `localhost`. Create a Python virtual environment, install Flask, and start the app. Python 3.12 is recommended to match the deployment runtime.
 
-```sh
-npm run dev          # http://localhost:3000
-# or: node scripts/dev-server.mjs 8080
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B main.py  # http://localhost:3000
 ```
 
-Any static server that supports clean URLs also works (for example `npx serve public`).
+On macOS/Linux, use `.venv/bin/python` instead of `.venv\Scripts\python.exe`. Pass a port as the first argument, e.g. `main.py 8080`, or set `PORT`.
+
+If you use the optional Node tooling (Node 22 or newer), `npm run dev` also starts this Flask app and automatically chooses the Python executable in `.venv`. Set `PYTHON` to override the executable. The local launcher uses Flask's development server; Vercel loads the WSGI application directly.
 
 ## Tests
 
 ```sh
 npm test
+```
+
+This runs the vault tests and Flask tests. Run them separately with `npm run test:vault` and `npm run test:flask`, or run Flask's checks without Node:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 For the desktop/mobile browser tests:
@@ -107,7 +120,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-You can set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to an existing Chrome/Chromium executable instead. The tests start and stop their own local server. The optional breach API is mocked in browser tests; its request/response logic is covered by unit tests.
+Install the Python requirements first. You can set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to an existing Chrome/Chromium executable instead. The tests start and stop the actual Flask app. The optional breach API is mocked in browser tests; its request/response logic is covered by unit tests.
 
 ## Usage
 

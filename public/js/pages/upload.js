@@ -118,6 +118,7 @@ function init() {
       );
     }
   });
+  submitBtn.disabled = false;
 }
 
 init();

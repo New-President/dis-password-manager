@@ -2,11 +2,13 @@
   "name": "dis-password-manager",
   "version": "2.0.0",
   "private": true,
-  "description": "Static, browser-only password manager (data stored locally in the browser). Deployable to Vercel.",
+  "description": "Flask password manager with encrypted local browser storage. Deployable to Vercel without a database.",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "test": "node --test tests/",
+    "test": "npm run test:vault && npm run test:flask",
+    "test:vault": "node --test tests/",
+    "test:flask": "node scripts/dev-server.mjs --test",
     "test:e2e": "playwright test"
   },
   "engines": {

@@ -95,6 +95,8 @@ function init() {
       );
     }
   });
+  confirmBtn.disabled = false;
+  deleteBtn.disabled = false;
 }
 
 init();
