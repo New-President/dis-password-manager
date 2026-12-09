@@ -1,0 +1,18 @@
+{
+  "name": "dis-password-manager",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Static, browser-only password manager (data stored locally in the browser). Deployable to Vercel.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

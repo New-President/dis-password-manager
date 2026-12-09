@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <script type="module" src="/js/pages/dashboard.js"></script>
+    <style>
+        h1 { margin-top: max(7%, 110px); text-align: center; font-size: 4rem; overflow-wrap: anywhere; }
+        h2 { text-align: center; font-size: 2rem; }
+        h3 { margin-left: 15px; }
+        #password-list { list-style-type: none; padding: 0; margin: 0; }
+        .service-row { display: flex; align-items: center; padding: 10px; border-bottom: 1px solid #ccc; justify-content: space-between; gap: 10px; }
+        .service-name { overflow-wrap: anywhere; min-width: 0; }
+        form { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 0; }
+        label { margin: 5px 10px; padding: 5px; }
+        input { padding: 5px; margin-right: 10px; border-radius: 5px; max-width: 100%; box-sizing: border-box; }
+        button { padding: 5px; background-color: #007bff; width: 100px; min-height: 42px; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px; }
+        p { margin: 10px; }
+        select { padding: 5px; margin-left: 17px; border-radius: 5px; }
+        .password-details { margin-top: 10px; padding: 10px; border: 2px solid #ccc; border-radius: 5px; overflow-wrap: anywhere; }
+        .strong-password { color: green; }
+        .moderate-password { color: #F6BE00; }
+        .weak-password { color: red; }
+        .remove-btn { background-color: red; }
+        .form-container, .download-container { margin: 10px; display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .search-form { display: flex; justify-content: left; margin-top: 10px; }
+        .generate_password { font-size: 15px; padding: 7px; }
+        .warning { color: red; }
+        .error { background-color: rgb(243, 151, 151); text-align: center; padding: 7px; margin: 10px auto; width: 300px; max-width: calc(100% - 34px); overflow-wrap: anywhere; }
+        .success { color: green; text-align: center; }
+        .neutral { color: #555; font-size: 0.9rem; }
+        .change_form { justify-content: left; margin-top: 10px; }
+        .password { margin: 10px; padding: 10px; border: 2px solid #ccc; border-radius: 5px; text-align: center; width: 200px; min-height: 18px; overflow-wrap: anywhere; white-space: pre-wrap; }
+        .actions { display: flex; flex-shrink: 0; }
+        .small-btn { width: auto; min-width: 52px; }
+        .plaintext-btn { width: auto; padding: 5px 12px; }
+        .secret { white-space: pre-wrap; }
+        @media (max-width: 650px) {
+            h1 { font-size: 2.5rem; }
+            .form-container form { justify-content: center; }
+            #add-form { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+            #add-form button { grid-column: 2; }
+            .actions button { width: 70px; margin-left: 5px; }
+            .change_form { gap: 8px 0; }
+        }
+    </style>
+</head>
+<body>
+    <main id="dashboard" hidden>
+        <h1 id="welcome">Welcome</h1>
+        <h2>Add New Password</h2>
+        <div class="form-container">
+            <form id="add-form">
+                <label for="service_name">Service Name:</label>
+                <input type="text" id="service_name" required>
+                <label for="service_username">Username:</label>
+                <input type="text" id="service_username" autocomplete="off" required>
+                <label for="service_password">Password:</label>
+                <input type="password" id="service_password" autocomplete="new-password" required>
+                <button type="submit">Add</button>
+            </form>
+        </div>
+        <h2>Generate a Secure Password</h2>
+        <div class="form-container">
+            <p id="generated-password" class="password" aria-label="Generated password" aria-live="polite"></p>
+            <button id="generate" type="button" class="generate_password">Generate</button>
+            <button id="copy-generated" type="button" class="small-btn" disabled>Copy</button>
+            <button id="use-generated" type="button" class="small-btn" disabled>Use</button>
+        </div>
+        <h2>Stored Passwords</h2>
+        <div id="messages" role="status" aria-live="polite"></div>
+        <form id="search-form" class="search-form">
+            <label for="search_password">Search:</label>
+            <input type="text" id="search_password">
+            <button type="submit">Search</button>
+            <button id="clear-search" type="button">Clear</button>
+        </form>
+        <ul id="password-list"></ul>
+        <div class="download-container">
+            <p>Download your passwords as a JSON file:</p>
+            <button id="download" type="button">Download</button>
+            <button id="download-plaintext" type="button" class="plaintext-btn">Download (plain text)</button>
+        </div>
+        <p class="local-storage-note">Your passwords are encrypted and stored only in this browser on this device. Download an encrypted backup to restore them on another device using your current master password.</p>
+    </main>
+</body>
+</html>

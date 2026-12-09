@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <script type="module" src="/js/pages/upload.js"></script>
+    <style>
+        h1 {
+            margin-top: max(7%, 95px);
+            text-align: center;
+            font-size: 3rem;
+        }
+        form {
+            display: flex;
+            align-items: center;
+            border: 4px dotted #555;
+            max-width: 400px;
+            width: 90%;
+            margin: 0 auto;
+            min-height: 300px;
+            padding: 20px 10px;
+            box-sizing: border-box;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 10px;
+            gap: 10px;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        form.drag-over {
+            border-color: #007bff;
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+        form button {
+            padding: 5px;
+            background-color: #007bff;
+            width: 100px;
+            height: 42px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            align-items: center;
+        }
+        .error {
+            background-color: rgb(243, 151, 151);
+            text-align: center;
+            padding: 7px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            width: 300px;
+        }
+        #file-input, #backup-password {
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        #backup-password {
+            padding: 8px;
+            border: 1px solid #777;
+            border-radius: 5px;
+        }
+        .upload-btn {
+            margin-top: 10px;
+        }
+        .filename {
+            text-align: center;
+            padding: 0 10px;
+            word-break: break-all;
+        }
+        .format-help {
+            margin-top: 25px;
+        }
+        .format-help code {
+            background-color: #e6e6e6;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload password file</h1>
+    <form id="upload-form">
+        <label for="file-input">Choose a password file</label>
+        <input type="file" id="file-input" accept=".json,application/json">
+        <p class="filename">Choose a file or drag and drop it here.</p>
+        <label for="backup-password">Backup master password</label>
+        <input type="password" id="backup-password" autocomplete="off" aria-describedby="backup-help">
+        <p id="backup-help" class="local-storage-note">For an encrypted backup, use the master password from when you downloaded it. Leave blank for plain-text files.</p>
+        <button type="submit" class="upload-btn">Submit</button>
+    </form>
+
+    <div id="messages" class="container" aria-live="polite"></div>
+
+    <p class="local-storage-note format-help">
+        Restore an encrypted backup from any device, or import JSON <code>{"service": ["username", "password"]}</code>. Matching service names are replaced. Older encrypted entry exports need the original account still in this browser.
+    </p>
+</body>
+</html>

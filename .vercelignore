@@ -1,0 +1,11 @@
+# Only the static site in public/ is deployed. The old Flask app lives in
+# legacy/ for reference and must not be picked up by Vercel's Python/Flask
+# auto-detection.
+legacy
+tests
+scripts
+e2e
+playwright.config.js
+playwright-report
+test-results
+__pycache__

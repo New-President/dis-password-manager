@@ -1,1 +1,6 @@
 /__pycache__/
+__pycache__/
+node_modules/
+.vercel/
+playwright-report/
+test-results/

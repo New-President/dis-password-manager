@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile Details</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <script type="module" src="/js/pages/profile.js"></script>
+    <style>
+        h1 {
+            margin-top: max(7%, 95px);
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        form {
+            display: flex;
+            align-items: center;
+            border: 4px dotted #555;
+            max-width: 400px;
+            width: 90%;
+            margin: 0 auto;
+            min-height: 300px;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: 10px;
+            gap: 10px;
+            padding: 15px 10px;
+            box-sizing: border-box;
+        }
+        form button {
+            padding: 5px;
+            background-color: #007bff;
+            width: 100px;
+            height: 42px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input {
+            padding: 5px;
+            border-radius: 5px;
+        }
+        .error {
+            background-color: rgb(243, 151, 151);
+            text-align: center;
+            padding: 7px;
+            margin: 15px auto;
+            width: 300px;
+        }
+        .success {
+            background-color: rgb(131, 245, 86);
+            text-align: center;
+            padding: 7px;
+            margin: 15px auto;
+            width: 300px;
+        }
+        .form-header {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .delete-section {
+            margin: 35px auto 50px;
+        }
+        #delete-account-form {
+            border-color: #dc3545;
+            min-height: auto;
+            padding: 20px 15px;
+        }
+        .delete-note {
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+            margin: 0 10px 5px;
+        }
+        form button.delete-btn {
+            background-color: #dc3545;
+            width: auto;
+            min-width: 140px;
+            padding: 5px 16px;
+        }
+        form button.delete-btn:hover {
+            background-color: #bb2d3b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Profile Details</h1>
+    <form id="profile-form">
+        <label class="form-header" id="profile-username">Username:</label>
+        <label for="current_password">Current Password:</label>
+        <input type="password" id="current_password" autocomplete="current-password" required>
+        <label for="new_password">New Password:</label>
+        <input type="password" id="new_password" autocomplete="new-password" required>
+        <label for="confirm_password">Confirm New Password:</label>
+        <input type="password" id="confirm_password" autocomplete="new-password" required>
+        <button type="submit">Confirm</button>
+    </form>
+    <div id="messages" aria-live="polite"></div>
+
+    <section class="delete-section" aria-labelledby="delete-heading">
+        <form id="delete-account-form">
+            <div class="form-header" id="delete-heading">Delete account</div>
+            <p class="delete-note">Permanently delete this account and all stored passwords from this browser.</p>
+            <label for="delete_current_password">Current Password:</label>
+            <input type="password" id="delete_current_password" autocomplete="current-password" required>
+            <button type="submit" class="delete-btn">Delete account</button>
+        </form>
+        <div id="delete-messages" aria-live="polite"></div>
+    </section>
+</body>
+</html>

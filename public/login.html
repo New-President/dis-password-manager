@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/common.css">
+    <script type="module" src="/js/pages/login.js"></script>
+    <style>
+        h1 {
+            text-align: center;
+            margin-top: 10%;
+            margin-bottom: 40px;
+            font-size: 3rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        label {
+            margin-bottom: 10px;
+        }
+        input {
+            padding: 5px;
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 265px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: medium;
+            cursor: pointer;
+        }
+        a {
+            display: block;
+            width: 200px;
+            margin: 10px auto;
+            padding: 10px;
+            text-align: center;
+        }
+        div {
+            text-align: center;
+        }
+        .error {
+            background-color: rgb(243, 151, 151);
+            text-align: center;
+            padding: 7px;
+            margin: 10px auto;
+            width: 300px;
+        }
+        .success {
+            background-color: rgb(131, 245, 86);
+            text-align: center;
+            padding: 7px;
+            margin: 10px auto;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Login</h1>
+    <form id="login-form">
+        <label>Username: <input type="text" id="username" autocomplete="username" required></label><br>
+        <label>Password: <input type="password" id="password" autocomplete="current-password" required></label><br>
+        <button type="submit">Login</button>
+        <br>
+        <div id="messages" aria-live="polite"></div>
+    </form>
+
+    <a href="/register">Don't have an account? Register here.</a>
+    <p class="local-storage-note">Accounts are saved in this browser only. To restore a backup on a new device, register a local account, log in, then choose Upload.</p>
+</body>
+</html>
